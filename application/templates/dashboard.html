@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>Student Dashboard</h2>
+    <a href="/logout">Logout</a>
+</nav>
+
+<div class="dashboard-container">
+
+    <h1>Welcome, {{ name }}!</h1>
+    <p>Manage your college admission application here.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% if application %}
+
+        <div class="application-card">
+            <h2>Your Admission Application</h2>
+
+            <p><strong>Application ID:</strong> ADM{{ application.id }}</p>
+            <p><strong>Course:</strong> {{ application.course }}</p>
+            <p><strong>Marks:</strong> {{ application.marks }}%</p>
+            <p><strong>Phone:</strong> {{ application.phone }}</p>
+
+            <p>
+                <strong>Application Status:</strong>
+                <span class="status {{ application.status|lower }}">
+                    {{ application.status }}
+                </span>
+            </p>
+        </div>
+
+    {% else %}
+
+        <div class="application-card">
+            <h2>No Application Submitted</h2>
+            <p>You have not submitted your admission application yet.</p>
+            <a href="/apply" class="btn">Apply Now</a>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<nav>
+    <h2>College Admission Admin</h2>
+
+    {% if logged_in %}
+        <a href="/logout">Logout</a>
+    {% else %}
+        <a href="/">Home</a>
+    {% endif %}
+</nav>
+
+{% if not logged_in %}
+
+<div class="form-container">
+    <h2>Admin Login</h2>
+    <p>Authorized administrators only.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Admin Login</button>
+    </form>
+</div>
+
+{% else %}
+
+<div class="dashboard-container">
+    <h1>Admin Dashboard</h1>
+    <p>Manage student admission applications.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Email</th>
+                    <th>Course</th>
+                    <th>Marks</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for item in applications %}
+                <tr>
+                    <td>ADM{{ item.id }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.email }}</td>
+                    <td>{{ item.course }}</td>
+                    <td>{{ item.marks }}%</td>
+                    <td>{{ item.status }}</td>
+                    <td>
+                        {% if item.status == 'Pending' %}
+
+                        <form method="POST"
+                              action="{{ url_for('update_status', application_id=item.id) }}">
+
+                            <button name="status" value="Approved" class="approve">
+                                Approve
+                            </button>
+
+                            <button name="status" value="Rejected" class="reject">
+                                Reject
+                            </button>
+
+                        </form>
+
+                        {% else %}
+                            Processed
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7">No applications available.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endif %}
+
+</body>
+</html>

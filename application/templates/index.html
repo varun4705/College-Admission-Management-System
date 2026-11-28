@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Admission Portal</title>
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<nav>
+    <h2>College Admission Portal</h2>
+
+    <div>
+        <a href="/">Home</a>
+        <a href="/register">Register</a>
+        <a href="/login">Student Login</a>
+        <a href="/admin-login">Admin</a>
+    </div>
+</nav>
+
+<section class="hero">
+
+    <h1>Welcome to College Admission Portal</h1>
+
+    <p>
+        Start your academic journey with us.
+        Apply for your preferred engineering course
+        through our online admission system.
+    </p>
+
+    <a href="/register" class="btn">
+        Apply for Admission
+    </a>
+
+</section>
+
+<section class="features">
+
+    <div class="feature">
+        <h3>Easy Registration</h3>
+        <p>Create your student account easily.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Online Application</h3>
+        <p>Submit your admission application online.</p>
+    </div>
+
+    <div class="feature">
+        <h3>Track Application</h3>
+        <p>Check your admission application status.</p>
+    </div>
+
+</section>
+
+<footer>
+    <p>College Admission Management System</p>
+    <p>Software Testing Academic Project</p>
+</footer>
+
+</body>
+</html>
